@@ -1,11 +1,11 @@
 package org.firstinspires.ftc.teamcode.Controls;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
-import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Tools.Debug;
 
 public class InputControls {
-    public InputControls(Telemetry telemetry){ //Run when initialized:
-        telemetry.addLine(
+    public InputControls(Debug fed){ //Run when initialized:
+        fed.Tag_Print("always_on",
                 "\nDrive using the [LEFT STICK]\n" +
                         "Rotate using the [RIGHT STICK]\n" +
                         "Toggle intake with [RIGHT BUMPER]\n" +
@@ -27,7 +27,7 @@ public class InputControls {
     1 0 | Yaw       | Yaw
      */
 
-    public void Update(Gamepad gamepad1, Telemetry telemetry) {
+    public void Update(Debug fed, Gamepad gamepad1) {
         //Omnidrive inputs
         driving[0][0] = gamepad1.left_stick_x;
         driving[0][1] = -gamepad1.left_stick_y;

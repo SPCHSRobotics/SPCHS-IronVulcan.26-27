@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 
 import org.firstinspires.ftc.teamcode.HardwareMapping.RobotHardware;    //Import Hardware
+import org.firstinspires.ftc.teamcode.Tools.Debug;                      //Import Debug
 import org.firstinspires.ftc.teamcode.Controls.InputControls;           //Import Controls
 import org.firstinspires.ftc.teamcode.Modules.Mechanum_Drive;           //Import Driving module
 import org.firstinspires.ftc.teamcode.Modules.Intake;                   //Import intake module
@@ -20,13 +21,13 @@ public class Main extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        // Wait for the game to start (driver presses PLAY)
-        telemetry.addData("Status", "Initialized");
+        //Initialize our tools
+        Debug fed = new Debug(telemetry); //We've named it "fed" for typing convenience, and because it's purpose is to keep things in order.
 
-        //Initialize Hardware as an object
-        RobotHardware RobotHardwareObject = new RobotHardware(hardwareMap);
-        //Load out input bindings
-        InputControls InputControlObject = new InputControls(telemetry);
+        // Wait for the game to start (driver presses PLAY)
+        fed.Tag_Print("always_on", "Status: Initialized");
+        RobotHardware RobotHardwareObject = new RobotHardware(hardwareMap); //Initialize Hardware as an object
+        InputControls InputControlObject = new InputControls(fed);    //Load out input bindings
         //Load modules
         Mechanum_Drive DrivingObject = new Mechanum_Drive();
         Intake IntakeObject = new Intake();
@@ -41,22 +42,27 @@ public class Main extends LinearOpMode {
         while (opModeIsActive()) {
             // Call our functions here
             InputControlObject.Update(
-                    gamepad1,
-                    telemetry
+                    fed,
+                    gamepad1
+
             );
 
             DrivingObject.POV_Driving(
+                    fed,
                     InputControlObject.driving,
-                    RobotHardwareObject.wheels,
-                    telemetry
+                    RobotHardwareObject.wheels
             );
             IntakeObject.Update_Intake(
+                    fed,
                     RobotHardwareObject.intake,
                     InputControlObject.intakeState
+
             );
             ShooterObject.Update_Shooter(
+                    fed,
                     RobotHardwareObject.shooter,
                     InputControlObject.shooterOn
+
             );
         }
 
