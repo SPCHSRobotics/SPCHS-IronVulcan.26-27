@@ -18,7 +18,7 @@ public class InputControls {
     private boolean intakeDirection = false;
 
     public boolean shooterOn = false;
-    private boolean previouslyHeld = false;
+    private boolean triggerPreviouslyHeld = false;
 
     public float[][] driving = new float[2][2];
     /*
@@ -26,6 +26,9 @@ public class InputControls {
     0 1 | Axial     | Roll
     1 0 | Yaw       | Yaw
      */
+
+    public float blockerPower = 0;
+    private int blockerDirection = 1;
 
     public void Update(Debug fed, Gamepad gamepad1) {
         //Omnidrive inputs
@@ -47,10 +50,19 @@ public class InputControls {
 
         boolean triggerHeld = gamepad1.right_trigger >= 0.5;
         if (triggerHeld){
-            if (previouslyHeld){
+            if (triggerPreviouslyHeld){
                 //Do nothing
             } else {
                 shooterOn = !shooterOn;
+            }
+        }
+
+        if (gamepad1.bWasPressed()){
+            if (blockerPower == 0){
+                blockerPower = 1 * blockerDirection;
+                blockerDirection *= -1;
+            } else {
+                blockerPower = 0;
             }
         }
     }

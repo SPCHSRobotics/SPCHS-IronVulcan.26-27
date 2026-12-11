@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.Controls.InputControls;           //Import
 import org.firstinspires.ftc.teamcode.Modules.Mechanum_Drive;           //Import Driving module
 import org.firstinspires.ftc.teamcode.Modules.Intake;                   //Import intake module
 import org.firstinspires.ftc.teamcode.Modules.Shooter;                  //Import shooter module
+import org.firstinspires.ftc.teamcode.Modules.Blocker;                  //Import blocker module
 
 
 @TeleOp(name="Main", group="Linear OpMode")
@@ -35,6 +36,8 @@ public class Main extends LinearOpMode {
         Intake IntakeObject = new Intake();
         Shooter ShooterObject = new Shooter();
         ServoToggle ServoToggleObject = new ServoToggle();
+        Blocker BlockerObject =  new Blocker();
+
 
         //Telemetry business
         telemetry.update();
@@ -68,11 +71,15 @@ public class Main extends LinearOpMode {
                     InputControlObject.shooterOn
 
             );
-            //servo update
+
             ServoToggleObject.Update(gamepad1,
                     RobotHardwareObject.flowerDingus
-                    );
+            );
 
+            BlockerObject.Update(
+                    RobotHardwareObject.blockerServo,
+                    InputControlObject.blockerPower
+            );
         }
 
     }
