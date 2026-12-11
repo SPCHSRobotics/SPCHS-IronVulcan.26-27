@@ -11,9 +11,15 @@ public class Debug {
 
     private ArrayList<String> tagList = new ArrayList<String>();
 
+    /*
+     *  While it technically shouldn't be neccessary because we are not making strings
+     *  at runtime, it is still best practice to use 'equals()' instead of '==' as '=='
+     *  compares memory addresses, while 'equals()' compares contents.
+     */
+
     private boolean Is_In_tagList(String tag){
         for (int i = 0; i != (tagList.size()); i++) {
-            if (tagList.get(i) == tag) {
+            if (tagList.get(i).equals(tag)) {
                 return false;
             }
         }
@@ -33,7 +39,7 @@ public class Debug {
                 "always_on"
         };
         for (int i = 0; i != (enabledTags.length); i++){
-            if (enabledTags[i] == tag){
+            if (enabledTags[i].equals(tag)){
                 return true;
             }
         }

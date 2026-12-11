@@ -13,9 +13,6 @@ public class ServoToggle {
     // Hardware
     private Servo flowerServo;
 
-    // Constructor
-
-
     // Update function
     public void Update(Gamepad gamepad, Servo flowerServo) {
 
