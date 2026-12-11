@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.HardwareMapping;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -13,7 +12,7 @@ public class RobotHardware {
     public DcMotor intake;
     public DcMotor shooter;
     public Servo flowerDingus;
-    public CRServo blockerServo;
+    public DcMotor blockerServo;
 
 
 
@@ -29,7 +28,7 @@ public class RobotHardware {
         flowerDingus = hardwareMap.get(Servo.class, "flower");
         flowerDingus.setDirection(Servo.Direction.FORWARD);
 
-        blockerServo = hardwareMap.get(CRServo.class, "blocker");
+        blockerServo = hardwareMap.get(DcMotor.class, "blocker");
         blockerServo.setDirection(DcMotorSimple.Direction.FORWARD);
 
 

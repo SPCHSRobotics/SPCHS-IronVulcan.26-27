@@ -1,9 +1,9 @@
 package org.firstinspires.ftc.teamcode.Modules;
 
-import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.DcMotor;
 
 public class Blocker {
-    public void Update(CRServo blockerServo, float power){
-        blockerServo.setPower(power);
+    public void Update(DcMotor blockerMotor, float power){
+        blockerMotor.setPower(power);
     }
 }
