@@ -5,6 +5,10 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class Debug {
     private Telemetry tel;
+    public Debug(Telemetry RunningTel){
+        tel = RunningTel;
+    }
+
     private ArrayList<String> tagList = new ArrayList<String>();
 
     private boolean Is_In_tagList(String tag){
@@ -26,7 +30,7 @@ public class Debug {
     }
     private boolean Is_Enabled(String tag){
         final String[] enabledTags = {
-                "wheels"
+                "always_on"
         };
         for (int i = 0; i != (enabledTags.length); i++){
             if (enabledTags[i] == tag){

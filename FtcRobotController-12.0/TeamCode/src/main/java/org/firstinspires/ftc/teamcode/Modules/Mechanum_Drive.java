@@ -1,10 +1,10 @@
 package org.firstinspires.ftc.teamcode.Modules;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
-import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Tools.Debug;
 
 public class Mechanum_Drive {
-    public void POV_Driving(float[][] Driving, DcMotor[] Wheels, Telemetry telemetry){
+    public void POV_Driving(Debug fed, float[][] Driving, DcMotor[] Wheels){
         /*
         0 0 | Lateral   | Pitch
         0 1 | Axial     | Roll
