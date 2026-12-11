@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 public class RobotHardware {
     //Each object of the class RobotHardware shall have the following variables:
@@ -12,6 +13,10 @@ public class RobotHardware {
     public DcMotor intake;
     public DcMotor shooter;
     public Servo flowerDingus;
+
+
+
+        // Your existing hardware declarations...
 
     public RobotHardware(HardwareMap hardwareMap){
         /* Each object of the class RobotHardware shall take a HardwareMap object at declaration,

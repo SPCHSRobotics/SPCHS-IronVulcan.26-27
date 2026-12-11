@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-
+import org.firstinspires.ftc.teamcode.Modules.ServoToggle;
 import org.firstinspires.ftc.teamcode.HardwareMapping.RobotHardware;    //Import Hardware
 import org.firstinspires.ftc.teamcode.Controls.InputControls;           //Import Controls
 import org.firstinspires.ftc.teamcode.Modules.Mechanum_Drive;           //Import Driving module
@@ -17,6 +17,8 @@ import org.firstinspires.ftc.teamcode.Modules.Shooter;                  //Import
 public class Main extends LinearOpMode {
 
     private ElapsedTime runtime = new ElapsedTime();
+
+
 
     @Override
     public void runOpMode() {
@@ -31,11 +33,16 @@ public class Main extends LinearOpMode {
         Mechanum_Drive DrivingObject = new Mechanum_Drive();
         Intake IntakeObject = new Intake();
         Shooter ShooterObject = new Shooter();
+        //Heres the friggin servo intilialization boii
+        ServoToggle ServoToggleObject = new ServoToggle(
+                RobotHardwareObject.flowerDingus
+        );
 
         //Telemetry business
         telemetry.update();
         waitForStart();
         runtime.reset();
+
 
         // Run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
@@ -58,6 +65,9 @@ public class Main extends LinearOpMode {
                     RobotHardwareObject.shooter,
                     InputControlObject.shooterOn
             );
+            //servo update
+            ServoToggleObject.Update(gamepad1);
+
         }
 
     }
