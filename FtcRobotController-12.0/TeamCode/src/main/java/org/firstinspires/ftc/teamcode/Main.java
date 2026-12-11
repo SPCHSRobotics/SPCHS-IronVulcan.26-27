@@ -33,10 +33,7 @@ public class Main extends LinearOpMode {
         Mechanum_Drive DrivingObject = new Mechanum_Drive();
         Intake IntakeObject = new Intake();
         Shooter ShooterObject = new Shooter();
-        //Heres the friggin servo intilialization boii
-        ServoToggle ServoToggleObject = new ServoToggle(
-                RobotHardwareObject.flowerDingus
-        );
+        ServoToggle ServoToggleObject = new ServoToggle();
 
         //Telemetry business
         telemetry.update();
@@ -66,7 +63,9 @@ public class Main extends LinearOpMode {
                     InputControlObject.shooterOn
             );
             //servo update
-            ServoToggleObject.Update(gamepad1);
+            ServoToggleObject.Update(gamepad1,
+                    RobotHardwareObject.flowerDingus
+                    );
 
         }
 

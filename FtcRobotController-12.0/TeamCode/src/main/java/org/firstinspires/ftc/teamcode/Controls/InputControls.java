@@ -10,7 +10,7 @@ public class InputControls {
                         "Rotate using the [RIGHT STICK]\n" +
                         "Toggle intake with [RIGHT BUMPER]\n" +
                         "Change intake direction with [LEFT BUMPER]\n" +
-                        "Toogle shooter with [RIGHT TRIGGER]"
+                        "Toggle shooter with [RIGHT TRIGGER]"
         );
     }
     //Variables used throughout this page

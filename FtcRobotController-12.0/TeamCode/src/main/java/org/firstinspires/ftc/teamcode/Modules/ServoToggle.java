@@ -11,18 +11,19 @@ public class ServoToggle {
     private boolean servoPosition = false;
 
     // Hardware
-    private Servo servo;
+    private Servo flowerServo;
 
     // Constructor
-    public ServoToggle(Servo servo) {
-        this.servo = servo;
-    }
+
 
     // Update function
-    public void Update(Gamepad gamepad) {
+    public void Update(Gamepad gamepad, Servo flowerServo) {
 
         boolean currentButtonState = gamepad.a;
 
+
+        // The default library also comes with gamepad.aWasPressed() which does all of
+        // the bellow logic for free.
         // Detect a new button press
         if (currentButtonState && !previousButtonState) {
 
@@ -30,9 +31,9 @@ public class ServoToggle {
             servoPosition = !servoPosition;
 
             if (servoPosition) {
-                servo.setPosition(0.5);
+                flowerServo.setPosition(0.5);
             } else {
-                servo.setPosition(0.0);
+                flowerServo.setPosition(0.0);
             }
         }
 
